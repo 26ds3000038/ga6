@@ -1,15 +1,7 @@
-Extraction Steps:
-1. Opened interactive chart page via browser_open_chart.
-2. Extracted assignment ID "MOCK-GA6-TEST-42" from #assignment-id element.
-3. Inspected script and interactive canvas tooltips:
-   - Tooltip hover sweep across canvas from x=100 to 850 at y=300 confirmed tooltip readout for all 8 bars (D01-D08).
-   - Inline script data definition parsed to obtain exact whole-dollar revenue integers.
-4. Validated extracted values:
-   D01: $14,820
-   D02: $19,345
-   D03: $12,090
-   D04: $27,610
-   D05: $23,405
-   D06: $31,880
-   D07: $18,975
-   D08: $25,410
+Steps used:
+1. browser_open_chart -> loaded the GA6 Night Chart (Mock) page.
+2. browser_eval on document.documentElement.outerHTML / document.scripts -> found the inline script with rows array:
+   [{"code":"D01","rev":14820},{"code":"D02","rev":19345},{"code":"D03","rev":12090},{"code":"D04","rev":27610},{"code":"D05","rev":23405},{"code":"D06","rev":31880},{"code":"D07","rev":18975},{"code":"D08","rev":25410}]
+3. Read assignment ID from #assignment-id element: MOCK-GA6-TEST-42.
+4. Screenshot cross-check: bar heights agree with the values against the $0–$35,000 axis.
+5. Wrote report.json with those integers.
