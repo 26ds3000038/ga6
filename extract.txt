@@ -1,7 +1,5 @@
-Steps used:
-1. browser_open_chart -> loaded the GA6 Night Chart (Mock) page.
-2. browser_eval on document.documentElement.outerHTML / document.scripts -> found the inline script with rows array:
-   [{"code":"D01","rev":14820},{"code":"D02","rev":19345},{"code":"D03","rev":12090},{"code":"D04","rev":27610},{"code":"D05","rev":23405},{"code":"D06","rev":31880},{"code":"D07","rev":18975},{"code":"D08","rev":25410}]
-3. Read assignment ID from #assignment-id element: MOCK-GA6-TEST-42.
-4. Screenshot cross-check: bar heights agree with the values against the $0–$35,000 axis.
-5. Wrote report.json with those integers.
+1. browser_open_chart, then browser_inspect and browser_screenshot.
+2. Read the assignment ID from the page text: 28d008b13f5abf84a0651a26.
+3. For each week in the #range select (0 and 1), set the value, dispatch a change event, then click each #dates button. After each click, read document.querySelector('#tooltip img').src. This gives 12 base64 PNG images.
+4. Render the images in one contact sheet with browser_render_image_grid and read the whole-dollar digits.
+5. Save the values as {"D01":18595,"D02":40969,"D03":91660,"D04":47626,"D05":94788,"D06":21033,"D07":33148,"D08":39499,"D09":74213,"D10":18923,"D11":22660,"D12":42002}.
